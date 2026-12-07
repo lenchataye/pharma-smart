@@ -1,27 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PHARMA SMART — Intelligent Pharmacy Management</title>
-<meta name="description" content="Pharma Smart: intelligent pharmacy management, medicine discovery, 3D shelf locator, inventory intelligence and digital ordering. Exhibition prototype with fictional data.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230d9488'/%3E%3Crect x='16.5' y='8' width='7' height='24' rx='2.2' fill='%23fff'/%3E%3Crect x='8' y='16.5' width='24' height='7' rx='2.2' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<!-- Views are rendered by app.js: public landing/login, staff application, customer store -->
-<div id="landing"></div>
-<div id="app" hidden></div>
-<div id="shop" hidden></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PHARMA SMART — Intelligent Pharmacy Management</title>
+    <meta
+      name="description"
+      content="Pharma Smart: intelligent pharmacy management, medicine discovery, 3D shelf locator, inventory intelligence and digital ordering. Exhibition prototype with fictional data."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230d9488'/%3E%3Crect x='16.5' y='8' width='7' height='24' rx='2.2' fill='%23fff'/%3E%3Crect x='8' y='16.5' width='24' height='7' rx='2.2' fill='%23fff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Views are rendered by app.js: public landing/login, staff application, customer store -->
+    <div id="landing"></div>
+    <div id="app" hidden></div>
+    <div id="shop" hidden></div>
 
-<div id="overlay-root"></div>   <!-- modals, drawers, demo panel -->
-<div id="toasts"></div>         <!-- notifications -->
-<div id="tip"></div>            <!-- chart tooltips -->
+    <div id="overlay-root"></div>
+    <!-- modals, drawers, demo panel -->
+    <div id="toasts"></div>
+    <!-- notifications -->
+    <div id="tip"></div>
+    <!-- chart tooltips -->
 
-<noscript><p style="padding:40px;font-family:sans-serif">Pharma Smart needs JavaScript enabled to run.</p></noscript>
+    <noscript
+      ><p style="padding: 40px; font-family: sans-serif">
+        Pharma Smart needs JavaScript enabled to run.
+      </p></noscript
+    >
 
-<script src="contact-config.js"></script> <!-- contact endpoint config (no secrets) -->
-<script src="data.js"></script>  <!-- medicine catalogue (376 products) -->
-<script src="app.js"></script>   <!-- application logic -->
-</body>
+    <script src="contact-config.js"></script>
+    <!-- contact endpoint config (no secrets) -->
+    <script src="data.js"></script>
+    <!-- medicine catalogue (376 products) -->
+    <script src="app.js"></script>
+    <!-- application logic -->
+  </body>
 </html>

@@ -9,4 +9,5 @@
  * Notifications are delivered to lenchataye@gmail.com by the Apps Script.
  * fetraourmer@eaglopen.org is only the public contact email shown on the site.
  */
-window.PHARMA_SMART_CONTACT_ENDPOINT = "PASTE_YOUR_PHARMA_SMART_APPS_SCRIPT_URL_HERE";
+window.PHARMA_SMART_CONTACT_ENDPOINT =
+  "PASTE_YOUR_PHARMA_SMART_APPS_SCRIPT_URL_HERE";
