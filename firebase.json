@@ -1,0 +1,21 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.md",
+      "**/*.gs",
+      "**/*.bat",
+      "**/*.exe",
+      "**/*.dll",
+      "**/*.apk",
+      "**/*.ipa",
+      "**/_*"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false
+  }
+}
