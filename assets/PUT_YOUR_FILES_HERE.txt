@@ -1,0 +1,9 @@
+Put these three files in THIS folder (assets/), with exactly these names:
+
+  hero.mp4    -> the background video of the Home hero + the "Watch our story" video
+  fetra.jpg   -> Fetra Oumer's portrait
+  lencho.jpg  -> Lencho Taye's portrait
+
+Already here: pharmacy-shelf.png (hero poster / fallback photo).
+If hero.mp4 is missing the site still looks good (it shows the photo).
+If a portrait is missing, the card shows an "Upload photo" slot (click it to upload from your computer).
