@@ -1,6 +1,6 @@
 "use strict";
 /* =====================================================================
-   PHARMA SMART  ·  Exhibition prototype  ·  app.js
+   SMART PHARMA  ·  Exhibition prototype  ·  app.js
    Intelligent Pharmacy Management, Medicine Discovery & Inventory Intelligence
    All data shown is fictional demonstration data.
    ===================================================================== */
@@ -1134,7 +1134,7 @@ function seedData() {
     log: [],
     counts: [],
     reads: {},
-    settings: { name: "Pharma Smart Demo Pharmacy", lead: 5, anim: true },
+    settings: { name: "Smart Pharma Demo Pharmacy", lead: 5, anim: true },
   };
   D.staff = [
     {
@@ -1911,7 +1911,7 @@ function route() {
   if (page === "shop") {
     heroParkForNoHero();
     showView("shop");
-    document.title = "Online Store - PHARMA SMART";
+    document.title = "Online Store - SMART PHARMA";
     renderShop();
     return;
   }
@@ -1925,7 +1925,7 @@ function route() {
       "contact",
       "login",
     ],
-    homeExplicit = page === "" && (!S.user || location.hash === "#/");
+    homeExplicit = page === "";
   if (PUBR.includes(page) || homeExplicit || (page === "team" && !S.user)) {
     showView("landing");
     renderPublic(
@@ -1953,7 +1953,7 @@ function route() {
     return;
   }
   showView("app");
-  document.title = def.title + " · PHARMA SMART (staff)";
+  document.title = def.title + " · SMART PHARMA (staff)";
   if (!shellBuilt) buildShell();
   CURPAGE = p;
   $$(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.p === p));
@@ -2013,7 +2013,7 @@ function buildShell() {
     navs = NAV.filter((n) => r.pages.includes(n[0]));
   $("#app").innerHTML = `
   <aside class="side" id="side">
-    <div class="brand" onclick="A.nav('dashboard')"><span class="logo">${logoSVG(30)}</span><div class="btx"><b>PHARMA SMART</b><small>Intelligent Pharmacy</small></div></div>
+    <div class="brand" onclick="A.nav('dashboard')"><span class="logo">${logoSVG(30)}</span><div class="btx"><b>SMART PHARMA</b><small>Intelligent Pharmacy</small></div></div>
     <nav class="nav">${navs.map((n) => `<a href="#/${n[0]}" data-p="${n[0]}" title="${n[1]}">${ic(n[2], 19)}<span>${n[1]}</span><em class="nb" id="nb-${n[0]}" hidden></em></a>`).join("")}
       <div class="nav-sep"></div>
       <a href="#/team" data-p="team" title="Meet the Innovation Team">${ic("award", 19)}<span>Innovation Team</span></a>
@@ -2351,7 +2351,7 @@ A.openMed = (id) => {
     <div class="barcode-box">${barcodeSVG(m.barcode, 40)}<small class="muted">Barcode (EAN-13, internal demo code)</small></div>
     <div class="sec-t">${ic("flask", 16)} Medicine information <span class="muted">(reference for pharmacy staff)</span></div>
     <div class="info-grid">${info(device ? "Product type" : "Drug class / use", m.use)}${info("Indications", m.ind)}${info("Mechanism of action", m.moa && m.moa !== "—" ? m.moa : "")}${info("Common side effects", m.se && m.se !== "—" ? m.se : "")}${info("Contraindications &amp; cautions", m.ci && m.ci !== "—" ? m.ci : "")}</div>
-    <p class="disclaimer">${ic("info", 14)} Information is a general reference taken from a medicine list and is not medical advice. Pharma Smart gives no diagnosis or treatment recommendation — dispensing decisions belong to the licensed pharmacist.</p>
+    <p class="disclaimer">${ic("info", 14)} Information is a general reference taken from a medicine list and is not medical advice. Smart Pharma gives no diagnosis or treatment recommendation — dispensing decisions belong to the licensed pharmacist.</p>
   </div></div>`;
   d.addEventListener("mousedown", (e) => {
     if (e.target === d) closeDrawer();
@@ -3412,7 +3412,7 @@ A.photo = (k) => {
 function teamHTML() {
   const card = (k, name, role, sub, desc, tags, badge) =>
     `<article class="tcard"><div class="tphoto" onclick="A.photo('${k}')" title="Click to upload / change photo"><img src="${photoSrc(k)}" alt="${esc(name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="tph" style="display:none">${ic("user", 34)}<b>${esc(name)}</b><small>Photo unavailable</small></div><span class="tedit">${ic("camera", 14)} Change photo</span><div class="tshade"></div><div class="tname"><h3>${esc(name)}</h3><p>${esc(role)}</p></div></div><div class="tbody"><div class="tbadge">${badge}</div><h4>${esc(sub)}</h4><p>${desc}</p><div class="ttags">${tags.map((t) => `<span>${t}</span>`).join("")}</div></div></article>`;
-  return `<div class="team-grid">${card("fetra", "Fetra Oumer", "Lead Presenter & Project Lead", "Project Lead - Harambee University Exhibition", "Fetra conceived Pharma Smart and leads the project - from the pharmacy problem it solves to the exhibition demonstration. She presents the platform and guides judges through how technology can turn a traditional pharmacy into an intelligent, digitally managed one.", ["Project vision", "Product design", "Pharmacy workflows", "Presentation"], ic("star", 14) + " Lead Presenter")}${card("lencho", "Lencho Taye", "Computer Science Student (ASTU) / Software Development Assistant & Technical Collaborator", "Computer Science Student - Adama Science and Technology University (ASTU)", "Lencho supports the technical side of Pharma Smart as a Computer Science student at Adama Science and Technology University, assisting with development and technical problem-solving as an individual technical collaborator. <em>No official ASTU endorsement or institutional partnership is claimed.</em>", ["Software engineering", "Development support", "Technical collaboration", "ASTU"], ic("code", 14) + " Technical Collaborator")}</div>`;
+  return `<div class="team-grid">${card("fetra", "Fetra Oumer", "Lead Presenter & Project Lead", "Project Lead - Harambee University Exhibition", "Fetra conceived Smart Pharma and leads the project - from the pharmacy problem it solves to the exhibition demonstration. She presents the platform and guides judges through how technology can turn a traditional pharmacy into an intelligent, digitally managed one.", ["Project vision", "Product design", "Pharmacy workflows", "Presentation"], ic("star", 14) + " Lead Presenter")}${card("lencho", "Lencho Taye", "Computer Science Student (ASTU) / Software Development Assistant & Technical Collaborator", "Computer Science Student - Adama Science and Technology University (ASTU)", "Lencho supports the technical side of Smart Pharma as a Computer Science student at Adama Science and Technology University, assisting with development and technical problem-solving as an individual technical collaborator. <em>No official ASTU endorsement or institutional partnership is claimed.</em>", ["Software engineering", "Development support", "Technical collaboration", "ASTU"], ic("code", 14) + " Technical Collaborator")}</div>`;
 }
 /* the public landing page is now the multi-page website: see 31_public.js */
 function renderLanding() {
@@ -3443,7 +3443,7 @@ PAGES.team = {
   title: "Innovation Team",
   icon: "award",
   render: () =>
-    `<div class="page-h"><div><h1>Meet the Innovation Team</h1><p>The people behind Pharma Smart - Harambee University innovation exhibition.</p></div></div><div class="card pad team-wrap">${teamHTML()}</div><p class="disclaimer">${ic("info", 14)} Team photos use the actual project images in <code>assets/</code>. Click a portrait to replace it locally on this device. ASTU is listed only as Lencho's university affiliation - no official endorsement or institutional partnership is claimed.</p>`,
+    `<div class="page-h"><div><h1>Meet the Innovation Team</h1><p>The people behind Smart Pharma - Harambee University innovation exhibition.</p></div></div><div class="card pad team-wrap">${teamHTML()}</div><p class="disclaimer">${ic("info", 14)} Team photos use the actual project images in <code>assets/</code>. Click a portrait to replace it locally on this device. ASTU is listed only as Lencho's university affiliation - no official endorsement or institutional partnership is claimed.</p>`,
 };
 /* ---------- shared aggregation ---------- */
 function dayAgg(from, to) {
@@ -3560,7 +3560,7 @@ PAGES.dashboard = {
     const health =
       (DB.meds.filter((m) => stockStatus(m) === "ok").length / DB.meds.length) *
       100;
-    return `<div class="page-h dash-h"><div><h1>${greet}, ${esc(nm)}</h1><p>Welcome to Pharma Smart. <span class="muted">${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span></p></div><div class="row-g wrap"><button class="btn primary" onclick="Demo.start()">${ic("play", 16)} Explore the Smart Pharmacy</button><button class="btn ghost" onclick="Demo.runFresh()">${ic("refresh", 15)} Run Smart Pharmacy Demo</button></div></div>
+    return `<div class="page-h dash-h"><div><h1>${greet}, ${esc(nm)}</h1><p>Welcome to Smart Pharma. <span class="muted">${new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span></p></div><div class="row-g wrap"><button class="btn primary" onclick="Demo.start()">${ic("play", 16)} Explore the Smart Pharmacy</button><button class="btn ghost" onclick="Demo.runFresh()">${ic("refresh", 15)} Run Smart Pharmacy Demo</button></div></div>
     <div class="stats8">
       ${card("pill", "Total Medicines", fmt(DB.meds.length), `${uniq(DB.meds.map((m) => m.cat)).length} categories`, "#0d9488", null, "inventory")}
       ${card("dollar", "Inventory Value", showVal ? money(invV) : "—", "at purchase cost", "#2563eb", null, "inventory")}
@@ -3932,7 +3932,6 @@ const PCM = () =>
   DB.meds.find((m) => m.name === "Paracetamol 500mg") || DB.meds[0];
 const reducedMotion = () =>
   window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-const HERO_IMG = "assets/pharmacy-shelf.png";
 const HERO_VIDEOS = [
   { src: "assets/hero1.mp4", pos: "62% 50%", posM: "68% 45%" },
   { src: "assets/hero2.mp4", pos: "50% 50%", posM: "55% 45%" },
@@ -3969,7 +3968,7 @@ function pubHeader(active, solid) {
   ];
   return `<a class="skip" href="#pb-main" onclick="var m=document.getElementById('pb-main');if(m){m.focus();m.scrollIntoView()}return false">Skip to content</a>
   <header class="pb-hdr ${solid ? "solid" : ""}" id="pb-hdr"><div class="pb-hin">
-    <a class="pb-brand" href="#/" aria-label="Pharma Smart home">${logoSVG(38)}<span><b>PHARMA SMART</b><small>Intelligent Pharmacy</small></span></a>
+    <a class="pb-brand" href="#/" aria-label="Smart Pharma home">${logoSVG(38)}<span><b>SMART PHARMA</b><small>Intelligent Pharmacy</small></span></a>
     <nav class="pb-nav" aria-label="Main menu">
       <a href="#/"${a("home")}>Home</a>
       <div class="pb-dd"><a href="#/about"${a("about")} aria-haspopup="true">About ${ic("down2", 14)}</a><div class="pb-dd-m">${about.map((x) => `<a href="#/about/${x[0]}">${x[1]}</a>`).join("")}</div></div>
@@ -4061,14 +4060,14 @@ window.addEventListener("scroll", pbScroll, { passive: true });
 /* ---------- shared footer ---------- */
 function pubFooter() {
   return `<footer class="pb-ftr"><div class="pb-ftr-in">
-    <div class="pb-f1"><a class="pb-brand" href="#/">${logoSVG(40)}<span><b>PHARMA SMART</b><small>Intelligent Pharmacy</small></span></a><p>Transforming the pharmacy experience through intelligent technology — find any medicine in seconds, see exactly where it sits on the shelf, and run the whole pharmacy from one connected platform.</p>
+    <div class="pb-f1"><a class="pb-brand" href="#/">${logoSVG(40)}<span><b>SMART PHARMA</b><small>Intelligent Pharmacy</small></span></a><p>Transforming the pharmacy experience through intelligent technology — find any medicine in seconds, see exactly where it sits on the shelf, and run the whole pharmacy from one connected platform.</p>
       <div class="pb-f-cta"><a class="btn teal" href="#/services">${ic("sparkle", 15)} Discover Our Technology</a><button class="btn ghost-w" onclick="A.pbAuth()">${ic("lock", 15)} ${S.user ? "Open Dashboard" : "Staff Login"}</button></div></div>
     <div><h5>Explore</h5><a href="#/">Home</a><a href="#/about">About</a><a href="#/services">Services</a><a href="#/find">Find a Medicine</a><a href="#/shop">Online Store</a></div>
     <div><h5>Learn</h5><a href="#/about/story">Our Story</a><a href="#/about/vision">Vision and Mission</a><a href="#/about/team">Innovation Team</a><a href="#/safety">Safety Guide</a><a href="#/news">News</a></div>
     <div><h5>Contact</h5><span>${ic("pin", 15)} Adama, Oromia, Ethiopia</span><span>${ic("clock", 15)} Open daily 08:00-21:00</span><a class="pb-ftr-link" href="mailto:fetraourmer@eaglopen.org">${ic("mail", 15)} fetraourmer@eaglopen.org</a><a class="pb-ftr-link" href="tel:+251931491598">${ic("phone", 15)} +251 93 149 1598</a><a href="#/contact">Send a message &rarr;</a></div>
   </div>
-  <div class="pb-notice"><b>${ic("info", 15)} Demo notice</b><span>All data on this site is <b>fictional demonstration data</b>. <b>No real payment</b> is processed. Pharma Smart is an exhibition prototype and <b>not a certified dispensing system</b>. It gives no diagnosis or medical advice. Lencho Taye collaborates as an individual — there is <b>no official ASTU endorsement or institutional partnership</b>.</span></div>
-  <div class="pb-copy"><span>© ${new Date().getFullYear()} Pharma Smart — Harambee University innovation exhibition prototype.</span><span>Smarter Pharmacy. Faster Discovery. Better Management.</span></div></footer>`;
+  <div class="pb-notice"><b>${ic("info", 15)} Demo notice</b><span>All data on this site is <b>fictional demonstration data</b>. <b>No real payment</b> is processed. Smart Pharma is an exhibition prototype and <b>not a certified dispensing system</b>. It gives no diagnosis or medical advice. Lencho Taye collaborates as an individual — there is <b>no official ASTU endorsement or institutional partnership</b>.</span></div>
+  <div class="pb-copy"><span>© ${new Date().getFullYear()} Smart Pharma — Harambee University innovation exhibition prototype.</span><span>Smarter Pharmacy. Faster Discovery. Better Management.</span></div></footer>`;
 }
 
 /* ---------- login modal (Staff Login) ---------- */
@@ -4221,7 +4220,6 @@ function heroMakeVideo(slot) {
   v.setAttribute("autoplay", "");
   v.setAttribute("aria-hidden", "true");
   v.setAttribute("tabindex", "-1");
-  v.poster = HERO_IMG;
   return v;
 }
 function heroPrep(layer, cfg, preload) {
@@ -4519,7 +4517,7 @@ A.watchStory = () => {
     title: `${ic("play", 20)} Our story`,
     size: "lg",
     cls: "story-m",
-    body: `<div class="story-v"><video id="story-v" src="${HERO_VIDEOS[0].src}" poster="${HERO_IMG}" controls autoplay playsinline preload="metadata"></video><div class="story-miss" id="story-miss" hidden><img src="${HERO_IMG}" alt=""><div><b>The story video is not available yet</b><p>The hero video could not be loaded.</p></div></div></div><p class="muted" style="margin-top:12px">Pharma Smart - The future of intelligent pharmacy management.</p>`,
+    body: `<div class="story-v"><video id="story-v" src="${HERO_VIDEOS[0].src}" controls autoplay playsinline preload="auto"></video><div class="story-miss" id="story-miss" hidden><div><b>The story video is not available yet</b><p>The hero video could not be loaded.</p></div></div></div><p class="muted" style="margin-top:12px">Smart Pharma - The future of intelligent pharmacy management.</p>`,
     foot: '<button class="btn primary" onclick="closeModal()">Close</button>',
   });
   const v = $("#story-v");
@@ -4554,7 +4552,7 @@ function renderPublic(page, sub = []) {
     pubFooter();
   document.title =
     (page === "home" ? "" : PB_TITLES[page] + " - ") +
-    "PHARMA SMART" +
+    "SMART PHARMA" +
     (page === "home" ? " - " + PB_TITLES.home : "");
   window.scrollTo(0, 0);
   pbScroll();
@@ -4615,7 +4613,7 @@ const phero = (
   sub,
   crumb,
   opts = {},
-) => `<section class="pb-phero cinematic ${opts.compact ? "compact" : "full"}" style="--hero:url('${HERO_IMG}')">
+) => `<section class="pb-phero cinematic ${opts.compact ? "compact" : "full"}">
   <div class="hero-slot" aria-hidden="true"></div>
   <div class="pb-hero-ov"></div><div class="pb-hero-grain" aria-hidden="true"></div>
   <div class="pb-wrap pb-phero-in"><nav class="pb-crumb" aria-label="Breadcrumb"><a href="#/">Home</a> ${ic("right", 13)} <span>${crumb}</span></nav><span class="eyebrow hero-eyebrow">${eyebrow}</span><h1>${title}</h1><p>${sub}</p></div>
@@ -4742,8 +4740,8 @@ function pgHome() {
     .join("");
   const tm = (k, n, r, img, ini) =>
     `<a class="tm" href="#/about/team"><span class="tmp"><img src="${img}" alt="${esc(n)}" onerror="this.style.display='none'"><b>${ini}</b></span><span><b>${n}</b><small>${r}</small></span></a>`;
-  return `<section class="pb-hero cinematic" style="--hero:url('${HERO_IMG}')">${vid}<div class="pb-hero-ov"></div><div class="pb-hero-grain" aria-hidden="true"></div>
-    <div class="pb-wrap pb-hero-in"><div class="pb-hero-t" data-rv><span class="eyebrow hero-eyebrow">PHARMA SMART</span><h1 class="hero-title"><span class="hero-line">THE FUTURE OF</span><span class="hero-line"><em>INTELLIGENT</em> PHARMACY</span><span class="hero-line">MANAGEMENT.</span></h1><p class="hero-sub">Discover medicines faster. Manage inventory smarter. Experience a new generation of connected pharmacy operations.</p>
+  return `<section class="pb-hero cinematic">${vid}<div class="pb-hero-ov"></div><div class="pb-hero-grain" aria-hidden="true"></div>
+    <div class="pb-wrap pb-hero-in"><div class="pb-hero-t" data-rv><span class="eyebrow hero-eyebrow">SMART PHARMA</span><h1 class="hero-title"><span class="hero-line">THE FUTURE OF</span><span class="hero-line"><em>INTELLIGENT</em> PHARMACY</span><span class="hero-line">MANAGEMENT.</span></h1><p class="hero-sub">Discover medicines faster. Manage inventory smarter. Experience a new generation of connected pharmacy operations.</p>
       <div class="pb-hero-btns"><a class="btn hero-cta primary-hero lg" href="#/shop">${ic("store", 18)} EXPLORE SMART PHARMACY</a><a class="btn hero-cta secondary-hero lg" href="#/services">${ic("sparkle", 17)} DISCOVER OUR TECHNOLOGY</a></div></div></div>
     ${heroScrollHTML()}
   </section>
@@ -4753,8 +4751,8 @@ function pgHome() {
   <section class="pb-sec alt"><div class="pb-wrap">${sectH("See it in action", "Real features, running on demo data", "These panels are rendered live from the same fictional data that powers the staff dashboard.")}
     <div class="tour" data-rv><div class="tour-tabs" role="tablist">${tour.map((t, i) => `<button role="tab" aria-selected="${i === S.pub.tour}" class="${i === S.pub.tour ? "on" : ""}" onclick="A.tourTab(${i})">${ic(["search", "box", "bell", "chart", "cart"][i], 17)} ${t}</button>`).join("")}</div><div class="tour-body" id="tour-body"></div></div></div></section>
   <section class="pb-stats"><div class="pb-wrap pb-stat-grid">${stats.map((s) => `<div class="pb-stat" data-rv><b data-count="${s[0]}">0</b><span>${s[1]}</span></div>`).join("")}</div></section>
-  <section class="pb-sec"><div class="pb-wrap">${sectH("Latest news", "Project updates", "Short notes on what the Pharma Smart prototype can do.")}<div class="pb-cards3">${news.map((n, i) => newsCard(n, i)).join("")}</div><div class="center" style="margin-top:28px"><a class="btn ghost" href="#/news">All news ${ic("right", 15)}</a></div></div></section>
-  <section class="pb-sec alt"><div class="pb-wrap pb-teamprev"><div data-rv>${sectH("The people behind it", "Meet the Innovation Team", "Pharma Smart is led and presented by Fetra Oumer, with technical collaboration from Lencho Taye.")}<a class="btn primary" href="#/about/team">Meet the team ${ic("right", 15)}</a></div><div class="tm-row" data-rv>${tm("fetra", "Fetra Oumer", "Lead Presenter &amp; Project Lead", TEAM_PHOTOS.fetra, "FO")}${tm("lencho", "Lencho Taye", "Computer Science Student (ASTU) / Software Development Assistant &amp; Technical Collaborator", TEAM_PHOTOS.lencho, "LT")}</div></div></section>
+  <section class="pb-sec"><div class="pb-wrap">${sectH("Latest news", "Project updates", "Short notes on what the Smart Pharma prototype can do.")}<div class="pb-cards3">${news.map((n, i) => newsCard(n, i)).join("")}</div><div class="center" style="margin-top:28px"><a class="btn ghost" href="#/news">All news ${ic("right", 15)}</a></div></div></section>
+  <section class="pb-sec alt"><div class="pb-wrap pb-teamprev"><div data-rv>${sectH("The people behind it", "Meet the Innovation Team", "Smart Pharma is led and presented by Fetra Oumer, with technical collaboration from Lencho Taye.")}<a class="btn primary" href="#/about/team">Meet the team ${ic("right", 15)}</a></div><div class="tm-row" data-rv>${tm("fetra", "Fetra Oumer", "Lead Presenter &amp; Project Lead", TEAM_PHOTOS.fetra, "FO")}${tm("lencho", "Lencho Taye", "Computer Science Student (ASTU) / Software Development Assistant &amp; Technical Collaborator", TEAM_PHOTOS.lencho, "LT")}</div></div></section>
   <section class="pb-cta"><div class="pb-wrap" data-rv><h2>Ready to see the smart pharmacy?</h2><p>Take the guided 8-step tour — search, locate, sell, get alerted, report and order — in about two minutes.</p><div class="pb-hero-btns" style="justify-content:center"><button class="btn teal lg" onclick="Demo.start()">${ic("play", 18)} EXPLORE THE SMART PHARMACY</button><a class="btn ghost-w lg" href="#/shop">${ic("store", 17)} Visit the online store</a></div></div></section>`;
 }
 function homeMount() {
@@ -4900,10 +4898,10 @@ function newsData() {
       icon: "award",
       c: "#0d9488",
       title:
-        "Pharma Smart is ready for the Harambee University innovation exhibition",
+        "Smart Pharma is ready for the Harambee University innovation exhibition",
       excerpt: `A complete, working smart-pharmacy prototype with ${nMod} modules and ${nRole} role-based demo accounts.`,
       body: [
-        `Pharma Smart is an intelligent pharmacy management, medicine discovery, inventory monitoring and digital ordering platform, built for the Harambee University innovation exhibition.`,
+        `Smart Pharma is an intelligent pharmacy management, medicine discovery, inventory monitoring and digital ordering platform, built for the Harambee University innovation exhibition.`,
         `The project is led and presented by Fetra Oumer, Lead Presenter and Project Lead, with technical collaboration from Lencho Taye, a Computer Science student at Adama Science and Technology University (ASTU) who supports the development as an individual collaborator.`,
         `The prototype includes ${nMod} working modules and ${nRole} demo accounts — Administrator, Pharmacist, Inventory Manager and Cashier — so judges can see how each role works. Everything runs in the browser on fictional demonstration data.`,
       ],
@@ -4938,11 +4936,11 @@ function newsData() {
       tag: "Safety",
       icon: "clock",
       c: "#dc2626",
-      title: "Expired medicines can never be sold through Pharma Smart",
+      title: "Expired medicines can never be sold through Smart Pharma",
       excerpt:
         "Every batch is classified automatically and expired stock is quarantined.",
       body: [
-        `Pharmacies can lose money — and put people at risk — when medicines expire unnoticed. Pharma Smart classifies every batch as Expired, expiring within 7, 30 or 90 days, or Safe.`,
+        `Pharmacies can lose money — and put people at risk — when medicines expire unnoticed. Smart Pharma classifies every batch as Expired, expiring within 7, 30 or 90 days, or Safe.`,
         `Expired stock is automatically quarantined: the system blocks it from any sale and shows the inventory value at risk, so it can be reviewed and written off. Expired stock also cannot be registered as sellable during a delivery.`,
       ],
     },
@@ -4996,18 +4994,15 @@ function pgNews(sub) {
     art = all.find((n) => n.id === sub[0]);
   if (art) {
     const rel = all.filter((n) => n.id !== art.id).slice(0, 3);
-    const hero = `<section class="pb-phero cinematic full art" style="--hero:url('${HERO_IMG}')">
-  <div class="pb-vid-wrap" aria-hidden="true">
-    <video class="pb-vid hero-auto on" data-hero-slot="0" poster="${HERO_IMG}" muted playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-    <video class="pb-vid hero-auto" data-hero-slot="1" poster="${HERO_IMG}" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-  </div>
+    const hero = `<section class="pb-phero cinematic full art">
+  <div class="hero-slot" aria-hidden="true"></div>
   <div class="pb-hero-ov"></div><div class="pb-hero-grain" aria-hidden="true"></div>
   <div class="pb-wrap pb-phero-in"><nav class="pb-crumb" aria-label="Breadcrumb"><a href="#/">Home</a> ${ic("right", 13)} <a href="#/news">News</a> ${ic("right", 13)} <span>${esc(art.tag)}</span></nav><span class="eyebrow hero-eyebrow">${art.tag} - Project update</span><h1>${esc(art.title)}</h1></div>
   ${heroScrollHTML()}
 </section>`;
     return (
       hero +
-      `<section class="pb-sec"><div class="pb-wrap pb-article"><article data-rv>${art.body.map((p) => `<p>${esc(p)}</p>`).join("")}<div class="callout blue">${ic("info", 18)}<div>All figures and data in this update refer to the Pharma Smart exhibition prototype and its fictional demonstration data.</div></div><a class="btn ghost" href="#/news">${ic("left", 15)} Back to news</a></article><aside><h4>More updates</h4>${rel.map((n) => `<a class="rel" href="#/news/${n.id}"><i style="background:${n.c}">${ic(n.icon, 18)}</i><span><b>${esc(n.title)}</b><small>${n.tag}</small></span></a>`).join("")}</aside></div></section>`
+      `<section class="pb-sec"><div class="pb-wrap pb-article"><article data-rv>${art.body.map((p) => `<p>${esc(p)}</p>`).join("")}<div class="callout blue">${ic("info", 18)}<div>All figures and data in this update refer to the Smart Pharma exhibition prototype and its fictional demonstration data.</div></div><a class="btn ghost" href="#/news">${ic("left", 15)} Back to news</a></article><aside><h4>More updates</h4>${rel.map((n) => `<a class="rel" href="#/news/${n.id}"><i style="background:${n.c}">${ic(n.icon, 18)}</i><span><b>${esc(n.title)}</b><small>${n.tag}</small></span></a>`).join("")}</aside></div></section>`
     );
   }
   const tags = ["All", ...uniq(all.map((n) => n.tag))];
@@ -5015,7 +5010,7 @@ function pgNews(sub) {
     phero(
       "News",
       "Project updates",
-      "Short notes on what the Pharma Smart exhibition prototype can do.",
+      "Short notes on what the Smart Pharma exhibition prototype can do.",
       "News",
     ) +
     `<section class="pb-sec"><div class="pb-wrap"><div class="pb-chips" role="group" aria-label="Filter news">${tags.map((t) => `<button class="${(S.pub.news || "All") === t ? "on" : ""}" onclick="A.newsFilter('${t}')">${t}</button>`).join("")}</div><div class="pb-cards3" id="news-list"></div></div></section>`
@@ -5085,12 +5080,12 @@ function pgAbout() {
   ];
   return (
     phero(
-      "About Pharma Smart",
+      "About Smart Pharma",
       "Smarter pharmacies, built step by step",
       "An intelligent pharmacy management, medicine discovery, inventory monitoring and digital ordering platform.",
       "About",
     ) +
-    `<section class="pb-sec" id="story"><div class="pb-wrap pb-two">${`<div data-rv>${sectH("Our Story", "From a simple question to a smart pharmacy", "")}<p class="lead2">Pharma Smart began with a simple question: what if a pharmacist could type a medicine name and instantly see its picture, stock, price and exactly where it sits — instead of searching every shelf?</p><p class="lead2">The project was developed for the Harambee University innovation exhibition to show how technology can transform a traditional pharmacy into an intelligent, efficient, digitally managed environment. It is a prototype: every name, price, stock level and transaction in it is fictional demonstration data.</p><div class="pb-btns"><button class="btn primary" onclick="Demo.start()">${ic("play", 16)} Explore the Smart Pharmacy</button><button class="btn ghost" onclick="A.watchStory()">${ic("play", 16)} Watch our story</button></div></div>`}<div class="tl" data-rv>${mile.map((m, i) => `<div><i>${i + 1}</i><div><h4>${m[0]}</h4><p>${m[1]}</p></div></div>`).join("")}</div></div></section>
+    `<section class="pb-sec" id="story"><div class="pb-wrap pb-two">${`<div data-rv>${sectH("Our Story", "From a simple question to a smart pharmacy", "")}<p class="lead2">Smart Pharma began with a simple question: what if a pharmacist could type a medicine name and instantly see its picture, stock, price and exactly where it sits — instead of searching every shelf?</p><p class="lead2">The project was developed for the Harambee University innovation exhibition to show how technology can transform a traditional pharmacy into an intelligent, efficient, digitally managed environment. It is a prototype: every name, price, stock level and transaction in it is fictional demonstration data.</p><div class="pb-btns"><button class="btn primary" onclick="Demo.start()">${ic("play", 16)} Explore the Smart Pharmacy</button><button class="btn ghost" onclick="A.watchStory()">${ic("play", 16)} Watch our story</button></div></div>`}<div class="tl" data-rv>${mile.map((m, i) => `<div><i>${i + 1}</i><div><h4>${m[0]}</h4><p>${m[1]}</p></div></div>`).join("")}</div></div></section>
   <section class="pb-sec alt"><div class="pb-wrap">${sectH("The problem we solve", "Everyday pharmacy friction", "Four problems the platform is designed around.")}<div class="pb-cards4">${problems.map((p, i) => `<div class="pb-card flat" data-rv style="--d:${i * 70}ms;--c:#0d9488"><i>${ic(p[0], 24)}</i><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join("")}</div></div></section>
   <section class="pb-sec" id="vision"><div class="pb-wrap">${sectH("Vision and Mission", "Where we are heading — and how", "")}<div class="vm"><div class="vm-c v" data-rv><i>${ic("eye", 28)}</i><h3>Our Vision</h3><p>To transform traditional pharmacies into modern, digitally connected and intelligently managed environments — where finding a medicine, managing stock and serving customers are fast, safe and effortless.</p></div><div class="vm-c m" data-rv style="--d:90ms"><i>${ic("target", 28)}</i><h3>Our Mission</h3><ul><li>Help pharmacists and employees find medicines quickly.</li><li>Help pharmacy owners monitor inventory, sales and operations.</li><li>Help customers discover and order available medicines.</li><li>Help administrators decide with real-time inventory intelligence and reports.</li></ul></div></div>
     <div class="values">${[
@@ -5120,7 +5115,7 @@ function pgAbout() {
           `<div data-rv style="--d:${i * 60}ms"><i>${ic(v[0], 20)}</i><b>${v[1]}</b><span>${v[2]}</span></div>`,
       )
       .join("")}</div></div></section>
-  <section class="pb-sec alt" id="team"><div class="pb-wrap">${sectH("The people behind the project", "Meet the Innovation Team", "Pharma Smart was designed and presented for the Harambee University innovation exhibition.")}<div data-rv>${teamHTML()}</div><p class="disclaimer" style="max-width:1000px;margin:26px auto 0">${ic("info", 14)} ASTU is listed only as Lencho Taye’s university affiliation. He collaborates as an individual technical collaborator — there is no official ASTU endorsement or institutional partnership.</p></div></section>
+  <section class="pb-sec alt" id="team"><div class="pb-wrap">${sectH("The people behind the project", "Meet the Innovation Team", "Smart Pharma was designed and presented for the Harambee University innovation exhibition.")}<div data-rv>${teamHTML()}</div><p class="disclaimer" style="max-width:1000px;margin:26px auto 0">${ic("info", 14)} ASTU is listed only as Lencho Taye’s university affiliation. He collaborates as an individual technical collaborator — there is no official ASTU endorsement or institutional partnership.</p></div></section>
   <section class="pb-cta"><div class="pb-wrap" data-rv><h2>See it for yourself</h2><p>Search a medicine, find it on the 3D shelf, or take the guided tour.</p><div class="pb-hero-btns" style="justify-content:center"><a class="btn teal lg" href="#/find">${ic("search", 18)} Find a medicine</a><button class="btn ghost-w lg" onclick="Demo.start()">${ic("play", 17)} Explore the Smart Pharmacy</button></div></div></section>`
   );
 }
@@ -5492,7 +5487,7 @@ const LABEL = [
     y: 70,
     w: 38,
     h: 11,
-    a: "The date after which the medicine should not be used. Pharma Smart quarantines expired stock so it can never be sold.",
+    a: "The date after which the medicine should not be used. Smart Pharma quarantines expired stock so it can never be sold.",
     c: "Never use or buy a medicine that is past its expiry date.",
   },
   {
@@ -5546,7 +5541,7 @@ const SAFE_TIPS = [
     [
       "Do not use or buy medicines past their expiry date.",
       "Check the date again if a medicine has been at home for a while.",
-      "Pharmacies should quarantine expired stock — as Pharma Smart does.",
+      "Pharmacies should quarantine expired stock — as Smart Pharma does.",
     ],
   ],
   [
@@ -5582,7 +5577,7 @@ const SAFE_TIPS = [
     "Prescription-only medicines",
     [
       "They need a valid prescription checked by a pharmacist.",
-      "Controlled medicines are never sold online by Pharma Smart.",
+      "Controlled medicines are never sold online by Smart Pharma.",
       "Never buy prescription medicines from unverified sources.",
     ],
   ],
@@ -5640,10 +5635,10 @@ const CONTACT_ENDPOINT = (
   "PASTE_YOUR_PHARMA_SMART_APPS_SCRIPT_URL_HERE"
 ).trim();
 const CONTACT_PUBLIC_EMAIL = "fetraourmer@eaglopen.org";
-const CONTACT_SUCCESS_HTML = `<div class="ct-status-in">${ic("check", 18)}<div><b>Message Sent Successfully!</b><span>Thank you for contacting Pharma Smart. Your message has been received successfully. Our team will get back to you as soon as possible.</span></div></div>`;
+const CONTACT_SUCCESS_HTML = `<div class="ct-status-in">${ic("check", 18)}<div><b>Message Sent Successfully!</b><span>Thank you for contacting Smart Pharma. Your message has been received successfully. Our team will get back to you as soon as possible.</span></div></div>`;
 const FAQ = [
   [
-    "Is Pharma Smart a real pharmacy?",
+    "Is Smart Pharma a real pharmacy?",
     "No. It is an exhibition prototype for the Harambee University innovation exhibition. All medicines, stock, prices, customers and transactions are fictional demonstration data.",
   ],
   [
@@ -5659,7 +5654,7 @@ const FAQ = [
     "Use the contact form on this page or reach us directly at fetraourmer@eaglopen.org / +251 93 149 1598.",
   ],
   [
-    "Does Pharma Smart give medical advice?",
+    "Does Smart Pharma give medical advice?",
     "No. It gives no diagnosis, treatment or dosing advice. Reference information is general. Please ask a pharmacist or doctor about your health.",
   ],
   [
@@ -5691,14 +5686,14 @@ function pgContact() {
       </div>
       <div id="ct-status" class="ct-status" role="status" aria-live="polite"></div>
       <div id="ct-err" class="form-err" role="alert" aria-live="assertive"></div>
-      <div class="ct-actions"><button id="ct-submit" class="btn primary lg ct-submit" type="submit"><span class="ct-submit-label">${ic("mail", 17)} Send message</span><span class="ct-submit-wait" aria-hidden="true"><span class="ct-spinner"></span> Sending...</span></button><p class="fine ct-fine">${ic("lock", 13)} Your message is sent securely to the Pharma Smart team.</p></div>
+      <div class="ct-actions"><button id="ct-submit" class="btn primary lg ct-submit" type="submit"><span class="ct-submit-label">${ic("mail", 17)} Send message</span><span class="ct-submit-wait" aria-hidden="true"><span class="ct-spinner"></span> Sending...</span></button><p class="fine ct-fine">${ic("lock", 13)} Your message is sent securely to the Smart Pharma team.</p></div>
     </form></div>
     <div class="ct-side" data-rv style="--d:90ms"><div class="ct-info"><h3>Contact information</h3><p class="ct-info-lead">Reach out directly or send a message using the form.</p>
       <a class="ct-info-row" href="mailto:fetraourmer@eaglopen.org"><i>${ic("mail", 18)}</i><span><b>Email</b><em>fetraourmer@eaglopen.org</em></span></a>
       <a class="ct-info-row" href="tel:+251931491598"><i>${ic("phone", 18)}</i><span><b>Phone</b><em>+251 93 149 1598</em></span></a>
       <div class="ct-info-row"><i>${ic("pin", 18)}</i><span><b>Location</b><em>Adama, Oromia, Ethiopia</em></span></div>
       <div class="ct-info-row"><i>${ic("clock", 18)}</i><span><b>Availability</b><em>We respond as soon as possible</em></span></div>
-      <div class="ct-info-note">${ic("sparkle", 15)} <span>PHARMA SMART - Smarter Pharmacy. Faster Discovery. Better Management.</span></div>
+      <div class="ct-info-note">${ic("sparkle", 15)} <span>SMART PHARMA - Smarter Pharmacy. Faster Discovery. Better Management.</span></div>
     </div></div></div></section>
   <section class="pb-sec alt ct-map-sec"><div class="pb-wrap"><div class="ct-map" data-rv><div class="ct-map-head"><div><span class="eyebrow dark">Inside the pharmacy</span><h3>${ic("map", 20)} Pharmacy floor layout</h3><p class="muted">Floor plan of the demo pharmacy - eight wall units, dispensing counter and entrance.</p></div></div><div class="ct-map-plan">${floorMap().replace(/ onclick="A\.mapOpen\('[A-H]'\)"/g, "")}</div></div></div></section>
   <section class="pb-sec ct-faq-sec"><div class="pb-wrap">${sectH("FAQ", "Frequently asked questions", "")}<div class="faq">${FAQ.map((f, i) => `<details data-rv style="--d:${i * 40}ms"><summary>${f[0]}${ic("down2", 18)}</summary><p>${f[1]}</p></details>`).join("")}</div></div></section>`
@@ -5910,7 +5905,7 @@ A.pubContact = async (e) => {
       subject: sub,
       topic: sub,
       message: m,
-      website: "PHARMA SMART",
+      website: "SMART PHARMA",
       page: location.href,
       submittedAt: new Date().toLocaleString(),
     });
@@ -5925,12 +5920,12 @@ A.pubContact = async (e) => {
       st.scrollIntoView({ behavior: "smooth", block: "nearest" });
   } catch (error) {
     if (window.console && console.warn)
-      console.warn("[PHARMA SMART contact]", error);
+      console.warn("[SMART PHARMA contact]", error);
     const code = error && error.code;
     let msg;
     if (code === "NOT_CONFIGURED")
       msg =
-        "The contact form is not configured yet. Please add the PHARMA SMART Apps Script URL in contact-config.js (see CONTACT_FORM_SETUP.md).";
+        "The contact form is not configured yet. Please add the SMART PHARMA Apps Script URL in contact-config.js (see CONTACT_FORM_SETUP.md).";
     else if (code === "TIMEOUT")
       msg = `We could not confirm that your message was sent. Please check your connection and try again, or email us directly at <a href="mailto:${CONTACT_PUBLIC_EMAIL}">${CONTACT_PUBLIC_EMAIL}</a>.`;
     else
@@ -7840,7 +7835,7 @@ A.anCSV = () => {
   const r = anRange(),
     cur = aggRange(r.a, r.b),
     rows = [
-      ["PHARMA SMART — Pharmacy Performance Report (fictional demo data)"],
+      ["SMART PHARMA — Pharmacy Performance Report (fictional demo data)"],
       ["Period", r.label, iso(r.a), iso(r.b - DAY)],
       ["Revenue ETB", cur.rev],
       ["Transactions", cur.n],
@@ -8164,7 +8159,7 @@ PAGES.analytics = {
       .join(
         "",
       )}</div><label class="inl">From <input type="date" class="input" value="${S.an.from}" max="${iso(Date.now())}" onchange="A.anDate('from',this.value)"></label><label class="inl">To <input type="date" class="input" value="${S.an.to}" max="${iso(Date.now())}" onchange="A.anDate('to',this.value)"></label>${custom ? `<button class="btn ghost sm" onclick="A.anTab('${tab}')">Clear dates</button>` : ""}<span class="muted tb-r">${r.label}: ${fdate(r.a)}${r.n > 1 ? " – " + fdate(r.b - DAY) : ""}</span></div>
-    <div class="print-only rpt-h"><h2>PHARMA SMART — Pharmacy Performance Report</h2><p>${r.label} · ${fdate(r.a)}${r.n > 1 ? " – " + fdate(r.b - DAY) : ""} · Generated ${fdt(Date.now())} · Fictional demonstration data</p></div>
+    <div class="print-only rpt-h"><h2>SMART PHARMA — Pharmacy Performance Report</h2><p>${r.label} · ${fdate(r.a)}${r.n > 1 ? " – " + fdate(r.b - DAY) : ""} · Generated ${fdt(Date.now())} · Fictional demonstration data</p></div>
     <div class="card pad rpt-sum"><div class="card-h"><h3>${ic("file", 18)} ${tab === "daily" && !custom ? "DAILY REPORT" : tab === "weekly" && !custom ? "WEEKLY REPORT" : custom ? "CUSTOM PERIOD REPORT" : "MONTHLY REPORT"}</h3><span class="muted">${r.label}</span></div><div class="rt-grid">${summ.map(([k, v], i) => tile(k, v, "", i === 2 ? "hi" : "")).join("")}</div></div>
     <div class="kpi-row six"><div class="kpi green"><small>Revenue</small><b>${money(cur.rev)}</b><span>${dTag(delta(cur.rev, prev.rev))} vs previous</span></div><div class="kpi blue"><small>Transactions</small><b>${cur.n}</b><span>${dTag(delta(cur.n, prev.n))}</span></div><div class="kpi purple"><small>Units sold</small><b>${fmt(cur.u)}</b><span>${dTag(delta(cur.u, prev.u))}</span></div><div class="kpi teal"><small>Average basket</small><b>${money(cur.n ? cur.rev / cur.n : 0)}</b><span>per transaction</span></div><div class="kpi amber"><small>Inventory value</small><b>${money(sum(DB.meds, (m) => sellable(m) * m.purchase))}</b><span>at cost</span></div><div class="kpi orange"><small>Pending orders</small><b>${DB.orders.filter((o) => o.status === "Pending").length}</b><span>online</span></div></div>
     <div class="grid g-main">${cardH(one ? "Hourly sales performance" : "Sales performance", "chart", `<div class="chart-lg">${areaChart({ pts, pts2 })}</div><div class="chart-leg"><span><i style="background:#0d9488"></i>Revenue (ETB)</span><span><i class="dash" style="border-color:#2563eb"></i>Transactions</span></div>`)}${cardH("Revenue by category", "layers", `<div class="donut-col">${donut({ data: catData, center: [short(cur.rev), "ETB revenue"], size: 190 })}${legend(catData, (v) => short(v))}</div>`)}</div>
@@ -8807,7 +8802,6 @@ function init() {
     const u = staffById(sid);
     if (u && u.status === "active") S.user = u;
   }
-  if (S.user && !location.hash) location.hash = "#/dashboard";
   route();
   window.addEventListener("storage", (e) => {
     if (e.key !== DB_KEY) return;

@@ -5657,7 +5657,7 @@ body.pb-menu-open {
   align-items: flex-end;
   padding: 120px 0 72px;
   color: #fff;
-  background: #061223 var(--hero) center/cover no-repeat;
+  background: #061223;
   overflow: hidden;
   isolation: isolate;
 }
@@ -6555,7 +6555,7 @@ body.pb-menu-open {
   align-items: flex-end;
   padding: 132px 0 64px;
   color: #fff;
-  background: #061223 var(--hero) center/cover no-repeat;
+  background: #061223;
   overflow: hidden;
   isolation: isolate;
 }
