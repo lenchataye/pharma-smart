@@ -4552,14 +4552,12 @@ i.x {
   padding: 120px 40px 70px;
   display: flex;
   align-items: center;
-  background:
-    linear-gradient(
-      105deg,
-      rgba(7, 22, 44, 0.96) 0%,
-      rgba(8, 36, 64, 0.9) 42%,
-      rgba(10, 70, 84, 0.55) 100%
-    ),
-    var(--hero) center/cover no-repeat;
+  background: linear-gradient(
+    105deg,
+    rgba(7, 22, 44, 0.96) 0%,
+    rgba(8, 36, 64, 0.9) 42%,
+    rgba(10, 70, 84, 0.55) 100%
+  );
   color: #fff;
 }
 .hero-in {
